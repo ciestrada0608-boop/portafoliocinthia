@@ -1,0 +1,1424 @@
+/* Paleta de Colores */
+:root {
+    --mustard: #E1AD01;
+    --black: #080808;
+    --grey-bg: #121212;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, .navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Navbar Personalizado */
+#menu {
+    background-color: rgba(8, 8, 8, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    transition: 0.4s;
+}
+
+.text-mustard { color: var(--mustard) !important; }
+
+.nav-link:hover { color: var(--mustard) !important; }
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Hero Section - Index Page */
+.index-page .hero {
+    min-height: 100vh;
+    position: relative;
+    background: url('../img/fondo-index.jpg') center/cover;
+}
+
+/* Botón Estilo Dignitas */
+.btn-mustard {
+    background-color: var(--mustard);
+    color: #000;
+    border-radius: 0;
+    transition: 0.3s all ease;
+}
+
+.btn-mustard:hover {
+    background-color: #fff;
+    transform: translateY(-5px);
+}
+
+.bg-grey {
+    background-color: var(--grey-bg);
+}
+
+/* Info Glass Container */
+.info-glass-container {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 1200px;
+    z-index: 10;
+}
+
+/* Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.glass-card h3 {
+    color: #E1AD01;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.glass-card p {
+    color: white;
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(225, 173, 1, 0.5);
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(225, 173, 1, 0.4), 
+                0 0 60px rgba(225, 173, 1, 0.2);
+}
+
+
+/* ============================================================
+   PORTFOLIO SLIDER — 3D DEPTH EFFECT
+   ============================================================ */
+
+.letter-spacing-wide { letter-spacing: 0.2em; }
+
+/* ── Sección contenedora ── */
+.portfolio-section {
+    background-color: var(--black);
+    padding: 120px 0 80px;   /* espacio para navbar fija */
+    overflow: hidden;
+}
+
+.portfolio-heading {
+    margin-bottom: 3rem;
+}
+
+/* ── Stage: activa perspectiva 3D ── */
+.slider-stage {
+    position: relative;
+    perspective: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 520px;
+    padding: 40px 0 20px;
+}
+
+/* ── Track: no hace translateX, las tarjetas se posicionan con clases ── */
+.portfolio-slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── Tarjeta base ── */
+.project-item {
+    position: absolute;
+    width: 340px;
+    background: var(--grey-bg);
+    border-radius: 40px;
+    overflow: hidden;
+    cursor: pointer;
+
+    /* Transición suave para todos los estados */
+    transition:
+        transform       0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        opacity         0.6s ease,
+        filter          0.6s ease,
+        box-shadow      0.6s ease,
+        border-color    0.6s ease;
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    will-change: transform, opacity, filter;
+}
+
+/* ── ACTIVO: centro, grande, nítido ── */
+.project-item.active {
+    transform: translateX(0) scale(1.2) translateZ(0);
+    opacity: 1;
+    filter: none;
+    z-index: 10;
+    border-color: rgba(225, 173, 1, 0.45);
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.7),
+        0 0 40px rgba(225, 173, 1, 0.2);
+}
+
+/* ── LATERALES INMEDIATOS: pequeños, desenfocados ── */
+.project-item.side-left {
+    transform: translateX(-75%) scale(0.82) translateZ(-120px) rotateY(8deg);
+    opacity: 0.55;
+    filter: blur(2px);
+    z-index: 5;
+}
+
+.project-item.side-right {
+    transform: translateX(75%) scale(0.82) translateZ(-120px) rotateY(-8deg);
+    opacity: 0.55;
+    filter: blur(2px);
+    z-index: 5;
+}
+
+/* ── LEJANOS: casi ocultos ── */
+.project-item.far-left {
+    transform: translateX(-130%) scale(0.65) translateZ(-250px) rotateY(14deg);
+    opacity: 0.2;
+    filter: blur(4px);
+    z-index: 1;
+}
+
+.project-item.far-right {
+    transform: translateX(130%) scale(0.65) translateZ(-250px) rotateY(-14deg);
+    opacity: 0.2;
+    filter: blur(4px);
+    z-index: 1;
+}
+
+/* ── Imagen ── */
+.project-img-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: 40px 40px 0 0;
+}
+
+.project-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s ease;
+}
+
+.project-item.active .project-img-wrap img {
+    transform: scale(1.04);
+}
+
+/* ── Overlay con etiqueta ── */
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.75) 0%, transparent 55%);
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.project-item.active:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #000;
+    background-color: var(--mustard);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+/* ── Info de texto ── */
+.project-info {
+    padding: 1.2rem 1.5rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+}
+
+.project-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0;
+}
+
+.project-desc {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Ocultar texto en tarjetas no activas */
+.project-item:not(.active) .project-info {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ── Botón TAP TO VIEW MORE ── */
+.btn-tap {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #000;
+    background-color: var(--mustard);
+    padding: 8px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-tap:hover {
+    background-color: #fff;
+    color: #000;
+    transform: translateY(-2px);
+}
+
+/* ── Flechas de navegación ── */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 2rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.slider-arrow:hover {
+    background: var(--mustard);
+    border-color: var(--mustard);
+    color: #000;
+}
+
+.slider-arrow--prev { left: 16px; }
+.slider-arrow--next { right: 16px; }
+
+/* ── Dots ── */
+.slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 2.5rem;
+}
+
+.slider-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.slider-dot.active {
+    background: var(--mustard);
+    transform: scale(1.5);
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+    .project-item { width: 280px; }
+
+    .project-item.side-left  { transform: translateX(-65%) scale(0.78) translateZ(-100px) rotateY(6deg); }
+    .project-item.side-right { transform: translateX(65%)  scale(0.78) translateZ(-100px) rotateY(-6deg); }
+    .project-item.far-left   { transform: translateX(-115%) scale(0.6) translateZ(-200px); }
+    .project-item.far-right  { transform: translateX(115%)  scale(0.6) translateZ(-200px); }
+}
+
+@media (max-width: 575px) {
+    .project-item { width: 240px; }
+    .slider-stage { min-height: 420px; }
+
+    .project-item.side-left  { transform: translateX(-58%) scale(0.72) translateZ(-80px); }
+    .project-item.side-right { transform: translateX(58%)  scale(0.72) translateZ(-80px); }
+    .project-item.far-left,
+    .project-item.far-right  { opacity: 0; pointer-events: none; }
+
+    .slider-arrow { width: 38px; height: 38px; font-size: 1.6rem; }
+    .slider-arrow--prev { left: 4px; }
+    .slider-arrow--next { right: 4px; }
+}
+
+
+/* ============================================================
+   SERVICIOS — Z-PATTERN LAYOUT
+   ============================================================ */
+
+/* ── Hero ── */
+.svc-hero {
+    min-height: 100vh;
+    background-color: var(--black);
+    position: relative;
+    padding-top: 80px;
+    overflow: hidden;
+}
+
+.svc-hero__line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--mustard), transparent);
+}
+
+.svc-hero__content {
+    position: relative;
+    z-index: 2;
+}
+
+/* ── Bloques de servicio ── */
+.svc-block {
+    padding: 100px 0;
+    position: relative;
+}
+
+.svc-block--odd  { background-color: var(--black); }
+.svc-block--even { background-color: var(--grey-bg); }
+
+.svc-block + .svc-block {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ── Imagen ── */
+.svc-img-wrap {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.svc-img-wrap img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 1px solid rgba(225, 173, 1, 0.35);
+    display: block;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.svc-img-wrap:hover img {
+    transform: scale(1.02);
+    box-shadow: 0 20px 60px rgba(225, 173, 1, 0.18);
+}
+
+/* Número decorativo sobre la imagen */
+.svc-number {
+    position: absolute;
+    top: -28px;
+    left: -16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(225, 173, 1, 0.08);
+    pointer-events: none;
+    z-index: 0;
+    user-select: none;
+}
+
+/* ── Texto del servicio ── */
+.svc-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mustard);
+    margin-bottom: 0.5rem;
+}
+
+.svc-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.svc-desc {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+/* ── Etiquetas de herramientas ── */
+.svc-tools {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.svc-tools li {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mustard);
+    border: 1px solid rgba(225, 173, 1, 0.4);
+    padding: 4px 12px;
+    border-radius: 50px;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.svc-tools li:hover {
+    background: var(--mustard);
+    color: #000;
+}
+
+/* ── Botón Cotizar ── */
+.btn-svc {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #000;
+    background-color: var(--mustard);
+    padding: 12px 28px;
+    border-radius: 0;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-svc:hover {
+    background-color: #fff;
+    color: #000;
+    transform: translateY(-3px);
+}
+
+/* ── CTA Final ── */
+.svc-cta {
+    background-color: var(--black);
+    padding: 120px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ── Responsive ── */
+@media (max-width: 991px) {
+    .svc-block { padding: 70px 0; }
+    .svc-number { font-size: 4rem; top: -20px; left: -8px; }
+}
+
+@media (max-width: 575px) {
+    .svc-block  { padding: 50px 0; }
+    .svc-title  { font-size: 2rem; }
+    .svc-cta    { padding: 80px 0; }
+}
+
+
+/* ============================================================
+   CLIENTES — BENTO GRID INTERACTIVO
+   ============================================================ */
+
+/* ── Página contenedora ── */
+.bento-page {
+    background-color: var(--black);
+    min-height: 100vh;
+    padding: 120px 40px 80px;   /* top: compensa navbar */
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ── Encabezado ── */
+.bento-header {
+    margin-bottom: 64px;
+}
+
+.bento-header__eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 0.75rem;
+}
+
+.bento-header__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.bento-header__line {
+    width: 60px;
+    height: 3px;
+    background: var(--mustard);
+}
+
+/* ── CSS Grid asimétrico ── */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto;
+    gap: 16px;
+    /* Layout:
+       [wide  ][wide  ][sq][sq]
+       [sq][sq][tall  ][wide  ][wide]
+       Simplificado en 4 cols:
+       wide  = span 2 cols
+       tall  = span 2 rows
+       square = 1×1
+    */
+    grid-template-areas:
+        "c1 c1 c2 c3"
+        "c4 c5 c5 c6";
+}
+
+/* Asignación de áreas */
+.bento-card:nth-child(1) { grid-area: c1; }   /* Pollo Campero   — wide */
+.bento-card:nth-child(2) { grid-area: c2; }   /* CCA             — square */
+.bento-card:nth-child(3) { grid-area: c3; }   /* Saúl E. Méndez  — square */
+.bento-card:nth-child(4) { grid-area: c4; }   /* Tortrix         — square */
+.bento-card:nth-child(5) { grid-area: c5; }   /* Cementos        — wide */
+.bento-card:nth-child(6) { grid-area: c6; }   /* Banco Industrial— square */
+
+/* ── Tarjeta base ── */
+.bento-card {
+    position: relative;
+    background-color: #0d0d0d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 220px;
+    transition:
+        border-color 0.4s ease,
+        box-shadow   0.4s ease;
+}
+
+/* Altura mínima para celdas cuadradas */
+.bento-card--square { min-height: 220px; }
+.bento-card--wide   { min-height: 220px; }
+.bento-card--tall   { min-height: 460px; }
+
+/* ── Fondo degradado (oculto por defecto) ── */
+.bento-card__bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--mustard) 0%, #c49200 100%);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    z-index: 0;
+}
+
+/* ── Contenido interior ── */
+.bento-card__inner {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+/* ── Logo / Iniciales ── */
+.bento-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.4s ease;
+}
+
+.bento-logo__initials {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    transition: color 0.35s ease;
+}
+
+.bento-logo__name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    transition: color 0.35s ease;
+}
+
+/* ── Contenido hover (oculto por defecto) ── */
+.bento-card__hover-content {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.35s ease 0.05s, transform 0.35s ease 0.05s;
+}
+
+/* Etiqueta de tipo de proyecto */
+.bento-project-type {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #000;
+    background: rgba(0, 0, 0, 0.18);
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.bento-card__tagline {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: rgba(0, 0, 0, 0.65);
+    margin: 0;
+}
+
+/* Número decorativo de fondo */
+.bento-card__number {
+    position: absolute;
+    bottom: -10px;
+    right: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    transition: color 0.4s ease;
+    z-index: 1;
+}
+
+/* ══════════════════════════════════════
+   HOVER STATE
+══════════════════════════════════════ */
+.bento-card:hover {
+    border-color: var(--mustard);
+    box-shadow:
+        0 0 0 1px var(--mustard),
+        0 20px 60px rgba(225, 173, 1, 0.25);
+}
+
+.bento-card:hover .bento-card__bg {
+    opacity: 1;
+}
+
+.bento-card:hover .bento-logo {
+    transform: translateY(-12px);
+}
+
+.bento-card:hover .bento-logo__initials {
+    color: #000;
+}
+
+.bento-card:hover .bento-logo__name {
+    color: rgba(0, 0, 0, 0.55);
+}
+
+.bento-card:hover .bento-card__hover-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.bento-card:hover .bento-card__number {
+    color: rgba(0, 0, 0, 0.06);
+}
+
+/* ── Estadísticas ── */
+.bento-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 72px;
+    padding: 48px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    flex-wrap: wrap;
+}
+
+.bento-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.bento-stat__num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--mustard);
+    line-height: 1;
+}
+
+.bento-stat__label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.bento-stat__divider {
+    width: 1px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+
+/* Tablet: 2 columnas */
+@media (max-width: 991px) {
+    .bento-page { padding: 100px 24px 60px; }
+
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "c1 c1"
+            "c2 c3"
+            "c4 c5"
+            "c6 c6";
+    }
+
+    .bento-card--tall { min-height: 220px; }
+
+    .bento-stats { gap: 32px; }
+    .bento-stat__divider { display: none; }
+}
+
+/* Móvil: 1 columna */
+@media (max-width: 575px) {
+    .bento-page { padding: 90px 16px 48px; }
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "c1"
+            "c2"
+            "c3"
+            "c4"
+            "c5"
+            "c6";
+        gap: 12px;
+    }
+
+    .bento-card,
+    .bento-card--square,
+    .bento-card--wide,
+    .bento-card--tall { min-height: 180px; }
+
+    .bento-header__title { letter-spacing: -0.01em; }
+
+    .bento-stats { gap: 24px; margin-top: 48px; }
+    .bento-stat__num { font-size: 2.2rem; }
+}
+
+
+
+/* ============================================================
+   CONTACTO — TERMINAL DE COMUNICACIÓN
+   ============================================================ */
+
+.contact-page {
+    background-color: #080808;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+}
+
+#bgCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ── Wrapper ── */
+.terminal-wrapper {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 24px 40px;
+}
+
+/* ── Barra de título ── */
+.terminal-topbar {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    padding: 10px 20px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.3);
+}
+
+.t-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.t-dot--red    { background: #ff5f57; }
+.t-dot--yellow { background: #febc2e; }
+.t-dot--green  { background: #28c840; }
+
+.t-label { flex: 1; text-align: center; letter-spacing: 0.12em; }
+
+.t-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #28c840;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+}
+
+.t-blink {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #28c840;
+    animation: tBlink 1.2s ease-in-out infinite;
+}
+
+/* ── Cuerpo glassmorphism ── */
+.terminal-body {
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+}
+
+/* ══════════════════════════════════════
+   PANEL IZQUIERDO
+══════════════════════════════════════ */
+.t-info {
+    background: rgba(0,0,0,0.45);
+    border-right: 1px solid rgba(255,255,255,0.06);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.t-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    color: var(--mustard);
+    border: 1px solid rgba(225,173,1,0.3);
+    padding: 3px 10px;
+    border-radius: 3px;
+    align-self: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.t-block { padding: 1.25rem 0; }
+
+.t-key {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.28);
+    text-transform: uppercase;
+    margin: 0 0 4px;
+}
+
+.t-val {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+.t-val--lg {
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.t-val--sm {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.38);
+    font-weight: 400;
+    font-family: 'Inter', sans-serif;
+    margin-top: 2px;
+}
+
+.t-online {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: #28c840;
+}
+
+.t-link {
+    color: var(--mustard);
+    text-decoration: none;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    transition: opacity 0.2s;
+}
+.t-link:hover { opacity: 0.65; color: var(--mustard); }
+
+.t-hr {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin: 0;
+}
+
+/* Redes sociales */
+.t-social {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.t-social__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--mustard);
+    text-decoration: none;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    transition: transform 0.25s ease;
+}
+
+.t-social__item i {
+    width: 28px; height: 28px;
+    border: 1px solid rgba(225,173,1,0.35);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.t-social__item:hover { transform: translateX(4px); color: var(--mustard); }
+.t-social__item:hover i { background: var(--mustard); border-color: var(--mustard); color: #000; }
+
+/* Código decorativo */
+.t-code {
+    margin-top: 1.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    line-height: 2;
+    color: rgba(255,255,255,0.18);
+}
+.t-code p { margin: 0; }
+.t-prompt  { color: var(--mustard); }
+.t-ok      { color: #28c840; }
+.t-cursor  { animation: tBlink 1s step-end infinite; }
+
+/* ══════════════════════════════════════
+   PANEL DERECHO — FORMULARIO
+══════════════════════════════════════ */
+.t-form-panel {
+    padding: 2.5rem 3rem;
+    position: relative;
+}
+
+.t-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.t-session {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.18);
+    letter-spacing: 0.1em;
+}
+
+.t-form-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+}
+
+/* ── Campos ── */
+.t-field {
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.t-field__label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 8px;
+    transition: color 0.25s ease;
+}
+
+.t-field:focus-within .t-field__label { color: var(--mustard); }
+
+.t-field__input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(225,173,1,0.28);
+    border-radius: 0;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    padding: 8px 0 10px;
+    outline: none;
+    caret-color: var(--mustard);
+    transition: border-color 0.3s ease;
+}
+
+.t-field__input::placeholder { color: rgba(255,255,255,0.16); font-size: 0.85rem; }
+.t-field__input:focus { border-bottom-color: var(--mustard); }
+
+.t-field__textarea { resize: none; line-height: 1.7; }
+
+/* Línea animada al focus */
+.t-field__bar {
+    position: absolute;
+    bottom: 4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--mustard);
+    box-shadow: 0 0 8px rgba(225,173,1,0.5);
+    transition: width 0.35s ease;
+    pointer-events: none;
+}
+.t-field:focus-within .t-field__bar { width: 100%; }
+
+/* ── Botón de envío ── */
+.t-btn-send {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--mustard);
+    color: #000;
+    border: none;
+    border-radius: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 18px 32px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+/* Shimmer */
+.t-btn-send::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+.t-btn-send:hover::before { transform: translateX(100%); }
+
+.t-btn-send:hover {
+    background: #f0bc00;
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 24px rgba(225,173,1,0.65),
+        0 0 60px rgba(225,173,1,0.3),
+        0 0 100px rgba(225,173,1,0.12);
+}
+.t-btn-send:active { transform: translateY(0); }
+
+.t-btn-slash { opacity: 0.45; margin: 0 4px; }
+
+/* ── Estados ── */
+.t-state {
+    padding: 2.5rem 0;
+    text-align: center;
+}
+
+/* Cargando */
+.t-state--load { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+.t-progress {
+    width: 100%;
+    height: 2px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.t-progress__fill {
+    height: 100%;
+    width: 0;
+    background: var(--mustard);
+    box-shadow: 0 0 10px rgba(225,173,1,0.6);
+    animation: tProgress 3.5s ease forwards;
+}
+
+.t-progress__msg {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.12em;
+    margin: 0;
+}
+
+/* Éxito */
+.t-state--ok { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.t-ok-icon {
+    font-size: 3rem;
+    color: #28c840;
+    animation: tPopIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.t-ok-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #fff;
+    margin: 0;
+}
+
+.t-ok-sub {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.4);
+    margin: 0 0 12px;
+}
+
+.t-btn-reset {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.14);
+    color: rgba(255,255,255,0.4);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: border-color 0.25s, color 0.25s;
+}
+.t-btn-reset:hover { border-color: var(--mustard); color: var(--mustard); }
+
+/* ── Footer ── */
+.t-footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 24px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.18);
+    letter-spacing: 0.08em;
+}
+
+/* ══════════════════════════════════════
+   ANIMACIONES
+══════════════════════════════════════ */
+@keyframes tBlink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+
+@keyframes tProgress {
+    0%   { width: 0%; }
+    20%  { width: 22%; }
+    45%  { width: 54%; }
+    70%  { width: 76%; }
+    90%  { width: 93%; }
+    100% { width: 100%; }
+}
+
+@keyframes tPopIn {
+    from { transform: scale(0.4); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 991px) {
+    /* Terminal: colapsa a una sola columna */
+    .terminal-body { grid-template-columns: 1fr; }
+
+    .t-info {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        padding: 2rem 1.5rem;
+        /* En tablet el panel info se muestra horizontal */
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        gap: 0 2rem;
+        align-items: start;
+    }
+
+    /* El tag y el primer bloque ocupan toda la fila */
+    .t-info > .t-tag    { grid-column: 1 / -1; }
+    .t-info > .t-block:first-of-type { grid-column: 1 / -1; }
+    .t-info > .t-hr     { grid-column: 1 / -1; }
+
+    /* Ocultar código decorativo en tablet */
+    .t-code { display: none; }
+
+    .t-form-panel { padding: 2rem 1.5rem; }
+
+    /* Topbar: ocultar label largo */
+    .t-label { display: none; }
+
+    /* Wrapper: menos padding top */
+    .terminal-wrapper { padding: 90px 16px 32px; }
+}
+
+@media (max-width: 767px) {
+    /* En móvil el panel info vuelve a columna única */
+    .t-info {
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem 1.25rem;
+    }
+
+    /* Reducir bloques de info */
+    .t-block { padding: 0.75rem 0; }
+
+    /* Redes sociales en fila */
+    .t-social { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+    .t-social__item span { display: none; }   /* solo iconos en móvil */
+    .t-social__item i { width: 36px; height: 36px; font-size: 1rem; }
+
+    /* Formulario */
+    .t-form-panel { padding: 1.5rem 1.25rem; }
+    .t-form-title { font-size: 1.6rem; margin-bottom: 1.5rem; }
+
+    /* Campos: texto más pequeño */
+    .t-field__input { font-size: 0.9rem; }
+    .t-field__textarea { rows: 4; }
+
+    /* Botón de envío */
+    .t-btn-send {
+        font-size: 0.72rem;
+        padding: 16px 16px;
+        letter-spacing: 0.12em;
+    }
+
+    /* Topbar simplificada */
+    .terminal-topbar { padding: 8px 14px; }
+    .t-status { display: none; }
+}
+
+@media (max-width: 480px) {
+    .terminal-wrapper { padding: 80px 10px 24px; }
+
+    /* Topbar mínima: solo los tres puntos */
+    .terminal-topbar { justify-content: flex-start; gap: 6px; }
+
+    /* Título del formulario */
+    .t-form-title { font-size: 1.35rem; }
+
+    /* Campos nombre y email apilados (Bootstrap col-md-6 ya lo hace,
+       pero forzamos por si acaso) */
+    .t-form-panel .col-md-6 { flex: 0 0 100%; max-width: 100%; }
+
+    /* Botón full width con texto corto */
+    .t-btn-send { padding: 14px 12px; font-size: 0.68rem; }
+
+    /* Estados */
+    .t-ok-title { font-size: 1.1rem; }
+    .t-progress__msg { font-size: 0.72rem; }
+}
+}
